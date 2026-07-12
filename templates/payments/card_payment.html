@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Payment - Sharf-SmartStore{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-sm p-4 form-card">
+                <h4 class="mb-1"><i class="fa-solid fa-credit-card"></i> Card Payment</h4>
+                <p class="text-muted small">This is a simulated payment gateway for demo purposes. No real transaction will occur.</p>
+                <p class="mb-3">Amount Due: <strong>${{ order.total }}</strong> for order {{ order.order_number }}</p>
+
+                <form method="post" novalidate class="needs-validation" id="cardPaymentForm">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.card_name.label }}</label>
+                        {{ form.card_name }}
+                        {% if form.card_name.errors %}<div class="text-danger small">{{ form.card_name.errors.0 }}</div>{% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.card_number.label }}</label>
+                        {{ form.card_number }}
+                        {% if form.card_number.errors %}<div class="text-danger small">{{ form.card_number.errors.0 }}</div>{% endif %}
+                    </div>
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label">{{ form.expiry.label }}</label>
+                            {{ form.expiry }}
+                            {% if form.expiry.errors %}<div class="text-danger small">{{ form.expiry.errors.0 }}</div>{% endif %}
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label">{{ form.cvv.label }}</label>
+                            {{ form.cvv }}
+                            {% if form.cvv.errors %}<div class="text-danger small">{{ form.cvv.errors.0 }}</div>{% endif %}
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100">Pay ${{ order.total }}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

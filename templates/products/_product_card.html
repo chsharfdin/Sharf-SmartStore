@@ -1,0 +1,55 @@
+{% load static %}
+<div class="col-lg-3 col-md-4 col-6">
+    <div class="product-card">
+        {% if product.discount_percent %}
+        <span class="badge bg-danger discount-badge">-{{ product.discount_percent }}%</span>
+        {% endif %}
+        {% if not product.is_in_stock %}
+        <span class="badge bg-secondary stock-badge">Out of Stock</span>
+        {% endif %}
+
+        <a href="{{ product.get_absolute_url }}" class="product-img-link">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img">
+            {% else %}
+            <div class="product-img-placeholder"><i class="fa-solid fa-image"></i></div>
+            {% endif %}
+        </a>
+
+        {% if request.user.is_authenticated %}
+        <button class="wishlist-toggle-btn" data-slug="{{ product.slug }}" title="Add to Wishlist">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+        {% endif %}
+
+        <div class="product-info">
+            <p class="product-category">{{ product.category.name }}</p>
+            <h6 class="product-name"><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h6>
+            <div class="product-rating">
+                {% for i in "12345" %}
+                    {% if forloop.counter <= product.average_rating %}
+                    <i class="fa-solid fa-star"></i>
+                    {% else %}
+                    <i class="fa-regular fa-star"></i>
+                    {% endif %}
+                {% endfor %}
+                <span class="text-muted small">({{ product.review_count }})</span>
+            </div>
+            <div class="product-price">
+                {% if product.discount_price %}
+                <span class="old-price">${{ product.price }}</span>
+                <span class="new-price">${{ product.discount_price }}</span>
+                {% else %}
+                <span class="new-price">${{ product.price }}</span>
+                {% endif %}
+            </div>
+            <form action="{% url 'cart:add_to_cart' product.id %}" method="post" class="mt-2">
+                {% csrf_token %}
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="btn btn-dark w-100 btn-sm" {% if not product.is_in_stock %}disabled{% endif %}>
+                    <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

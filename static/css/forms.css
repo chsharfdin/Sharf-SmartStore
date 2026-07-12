@@ -1,0 +1,48 @@
+.form-control, .form-select {
+    border-radius: 8px;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid #dee2e6;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #f5a623;
+    box-shadow: 0 0 0 0.2rem rgba(245, 166, 35, 0.15);
+}
+
+.form-label {
+    font-weight: 500;
+    font-size: 0.88rem;
+    margin-bottom: 0.35rem;
+}
+
+.btn-dark {
+    background-color: #1a1a2e;
+    border-color: #1a1a2e;
+    border-radius: 8px;
+    padding: 0.6rem 1.2rem;
+    font-weight: 500;
+}
+
+.btn-dark:hover {
+    background-color: #0f0f1c;
+    border-color: #0f0f1c;
+}
+
+.btn-warning {
+    color: #1a1a2e;
+    font-weight: 600;
+}
+
+.was-validated .form-control:invalid,
+.form-control.is-invalid {
+    border-color: #dc3545;
+}
+
+.was-validated .form-control:valid,
+.form-control.is-valid {
+    border-color: #198754;
+}
+
+.invalid-feedback {
+    display: block;
+}

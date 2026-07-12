@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Track Order {{ order.order_number }} - Sharf-SmartStore{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <h2 class="section-title text-start">Track Order {{ order.order_number }}</h2>
+
+    <div class="card shadow-sm p-4 form-card">
+        <div class="order-tracker">
+            {% for status_key, status_label in order.STATUS_CHOICES %}
+                {% if status_key != 'cancelled' %}
+                <div class="tracker-step {% if order.status == status_key %}active{% endif %}">
+                    <div class="tracker-dot"></div>
+                    <p>{{ status_label }}</p>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        {% if order.status == 'cancelled' %}
+        <p class="text-danger text-center mt-4"><i class="fa-solid fa-circle-xmark"></i> This order has been cancelled.</p>
+        {% endif %}
+
+        <hr class="my-4">
+        <h6>Status History</h6>
+        <ul class="list-group list-group-flush">
+            {% for entry in history %}
+            <li class="list-group-item d-flex justify-content-between">
+                <span>{{ entry.get_status_display }} {% if entry.note %}&mdash; {{ entry.note }}{% endif %}</span>
+                <span class="text-muted small">{{ entry.created_at|date:"M d, Y H:i" }}</span>
+            </li>
+            {% empty %}
+            <li class="list-group-item text-muted">No status updates yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endblock %}

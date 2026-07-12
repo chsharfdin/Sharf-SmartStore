@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Sharf-SmartStore - Shop the Best Deals{% endblock %}
+
+{% block content %}
+
+<section class="hero-banner">
+    {% if banners %}
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            {% for banner in banners %}
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="{{ forloop.counter0 }}" class="{% if forloop.first %}active{% endif %}"></button>
+            {% endfor %}
+        </div>
+        <div class="carousel-inner">
+            {% for banner in banners %}
+            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                <img src="{{ banner.image.url }}" class="d-block w-100 hero-img" alt="{{ banner.title }}">
+                <div class="carousel-caption">
+                    <h1>{{ banner.title }}</h1>
+                    <p>{{ banner.subtitle }}</p>
+                    {% if banner.link %}<a href="{{ banner.link }}" class="btn btn-warning btn-lg">Shop Now</a>{% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+    {% else %}
+    <div class="hero-fallback text-center text-white d-flex flex-column justify-content-center align-items-center">
+        <h1 class="display-4 fw-bold">Welcome to Sharf-SmartStore</h1>
+        <p class="lead">Discover amazing products at unbeatable prices</p>
+        <a href="{% url 'products:shop' %}" class="btn btn-warning btn-lg mt-2">Shop Now</a>
+    </div>
+    {% endif %}
+</section>
+
+<section class="container py-5">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="row g-4">
+        {% for cat in categories %}
+        <div class="col-lg-2 col-md-4 col-6">
+            <a href="{% url 'products:shop' %}?category={{ cat.slug }}" class="category-card text-decoration-none">
+                {% if cat.image %}
+                <img src="{{ cat.image.url }}" alt="{{ cat.name }}">
+                {% else %}
+                <div class="category-placeholder"><i class="fa-solid fa-shapes"></i></div>
+                {% endif %}
+                <p>{{ cat.name }}</p>
+            </a>
+        </div>
+        {% empty %}
+        <p class="text-muted">No categories available yet. Add some from the admin panel.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% if featured_products %}
+<section class="container py-5">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="row g-4">
+        {% for product in featured_products %}
+            {% include 'products/_product_card.html' %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="promo-banner py-5 text-center text-white">
+    <div class="container">
+        <h2>Free Shipping on Orders Over $100</h2>
+        <p class="mb-0">Shop now and enjoy fast, reliable delivery right to your doorstep.</p>
+    </div>
+</section>
+
+{% if new_arrivals %}
+<section class="container py-5">
+    <h2 class="section-title">New Arrivals</h2>
+    <div class="row g-4">
+        {% for product in new_arrivals %}
+            {% include 'products/_product_card.html' %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

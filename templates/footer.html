@@ -1,0 +1,44 @@
+{% load static %}
+<footer class="main-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <h5 class="footer-title"><i class="fa-solid fa-store"></i> Sharf-<span class="text-warning">SmartStore</span></h5>
+                <p class="text-light-50">Your one-stop shop for the best products at the best prices. Quality
+                    guaranteed, fast shipping, and friendly customer support.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <h6 class="footer-title">Shop</h6>
+                <ul class="footer-links">
+                    <li><a href="{% url 'products:shop' %}">All Products</a></li>
+                    <li><a href="{% url 'store:home' %}">Featured</a></li>
+                    <li><a href="{% url 'products:wishlist' %}">Wishlist</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <h6 class="footer-title">Account</h6>
+                <ul class="footer-links">
+                    <li><a href="{% url 'accounts:profile' %}">My Profile</a></li>
+                    <li><a href="{% url 'orders:order_history' %}">Order History</a></li>
+                    <li><a href="{% url 'cart:cart_detail' %}">My Cart</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <h6 class="footer-title">Contact Us</h6>
+                <ul class="footer-links">
+                    <li><i class="fa-solid fa-location-dot"></i> 123 Market Street, Commerce City</li>
+                    <li><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</li>
+                    <li><i class="fa-solid fa-envelope"></i> support@sharfsmartstore.com</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="footer-divider">
+        <p class="text-center mb-0 footer-bottom">&copy; {% now "Y" %} Sharf-SmartStore. All rights reserved. | Final Year Project</p>
+    </div>
+</footer>

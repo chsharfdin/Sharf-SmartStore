@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Admin Dashboard - Sharf-SmartStore{% endblock %}
+{% block extra_css %}<link href="{% static 'css/dashboard.css' %}" rel="stylesheet">{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h2 class="section-title text-start mb-0"><i class="fa-solid fa-gauge"></i> Admin Dashboard</h2>
+        <a href="{% url 'admin:index' %}" class="btn btn-dark btn-sm"><i class="fa-solid fa-gear"></i> Full Admin Panel</a>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-card">
+                <i class="fa-solid fa-sack-dollar"></i>
+                <div><h4>${{ total_sales }}</h4><p>Total Sales</p></div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-card">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <div><h4>{{ total_orders }}</h4><p>Total Orders</p></div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-card">
+                <i class="fa-solid fa-users"></i>
+                <div><h4>{{ total_customers }}</h4><p>Customers</p></div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-card">
+                <i class="fa-solid fa-box"></i>
+                <div><h4>{{ total_products }}</h4><p>Products</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-card alert-card">
+                <i class="fa-solid fa-hourglass-half"></i>
+                <div><h4>{{ pending_orders }}</h4><p>Pending Orders</p></div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-card alert-card">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div><h4>{{ low_stock_products.count }}</h4><p>Low Stock Products</p></div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-card alert-card">
+                <i class="fa-solid fa-ban"></i>
+                <div><h4>{{ out_of_stock_products.count }}</h4><p>Out of Stock</p></div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-card alert-card">
+                <i class="fa-solid fa-envelope"></i>
+                <div><h4>{{ unread_messages }}</h4><p>Unread Messages</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card shadow-sm p-4 form-card">
+                <h5 class="mb-3">Recent Orders</h5>
+                <div class="table-responsive">
+                    <table class="table align-middle table-sm">
+                        <thead><tr><th>Order #</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
+                        <tbody>
+                        {% for order in recent_orders %}
+                            <tr>
+                                <td>{{ order.order_number }}</td>
+                                <td>{{ order.full_name }}</td>
+                                <td>${{ order.total }}</td>
+                                <td><span class="badge status-badge status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+                            </tr>
+                        {% empty %}
+                            <tr><td colspan="4" class="text-muted text-center">No orders yet.</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card shadow-sm p-4 form-card mb-4">
+                <h5 class="mb-3">Top Selling Products</h5>
+                <ul class="list-group list-group-flush">
+                    {% for p in top_products %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>{{ p.product_name }}</span>
+                        <span class="text-muted">{{ p.total_sold }} sold</span>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item text-muted">No sales data yet.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="card shadow-sm p-4 form-card">
+                <h5 class="mb-3">Low Stock Alerts</h5>
+                <ul class="list-group list-group-flush">
+                    {% for product in low_stock_products %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>{{ product.name }}</span>
+                        <span class="text-warning fw-semibold">{{ product.stock }} left</span>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item text-muted">No low stock products.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Order Confirmed - Sharf-SmartStore{% endblock %}
+
+{% block content %}
+<section class="container py-5 text-center">
+    <i class="fa-solid fa-circle-check text-success" style="font-size:5rem;"></i>
+    <h2 class="mt-3">Thank You! Your Order is Confirmed</h2>
+    <p class="text-muted">Order Number: <strong>{{ order.order_number }}</strong></p>
+
+    <div class="row justify-content-center mt-4">
+        <div class="col-lg-6">
+            <div class="card shadow-sm p-4 form-card text-start">
+                <h6>Order Summary</h6>
+                {% for item in order.items.all %}
+                <div class="d-flex justify-content-between small mb-2">
+                    <span>{{ item.product_name }} x{{ item.quantity }}</span>
+                    <span>${{ item.total_price }}</span>
+                </div>
+                {% endfor %}
+                <hr>
+                <div class="d-flex justify-content-between fw-bold">
+                    <span>Total</span>
+                    <span>${{ order.total }}</span>
+                </div>
+                <hr>
+                <p class="mb-1 small"><strong>Shipping to:</strong> {{ order.address }}, {{ order.city }}, {{ order.state }}, {{ order.country }}</p>
+                <p class="mb-0 small"><strong>Payment Method:</strong> {{ order.get_payment_method_display }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="{% url 'orders:track_order' order.order_number %}" class="btn btn-dark px-4">Track Order</a>
+        <a href="{% url 'products:shop' %}" class="btn btn-outline-dark px-4">Continue Shopping</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Contact Us - Sharf-SmartStore{% endblock %}
+
+{% block content %}
+<section class="page-header text-center text-white">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p>We'd love to hear from you</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-5">
+        <div class="col-lg-5">
+            <h3 class="mb-4">Get in Touch</h3>
+            <div class="contact-info-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div><h6>Address</h6><p>123 Market Street, Commerce City</p></div>
+            </div>
+            <div class="contact-info-item">
+                <i class="fa-solid fa-phone"></i>
+                <div><h6>Phone</h6><p>+1 (555) 123-4567</p></div>
+            </div>
+            <div class="contact-info-item">
+                <i class="fa-solid fa-envelope"></i>
+                <div><h6>Email</h6><p>support@sharfsmartstore.com</p></div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="card shadow-sm p-4 form-card">
+                <form method="post" novalidate class="needs-validation" id="contactForm">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Name</label>
+                            {{ form.name }}
+                            {% if form.name.errors %}<div class="text-danger small">{{ form.name.errors.0 }}</div>{% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}<div class="text-danger small">{{ form.email.errors.0 }}</div>{% endif %}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Subject</label>
+                            {{ form.subject }}
+                            {% if form.subject.errors %}<div class="text-danger small">{{ form.subject.errors.0 }}</div>{% endif %}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Message</label>
+                            {{ form.message }}
+                            {% if form.message.errors %}<div class="text-danger small">{{ form.message.errors.0 }}</div>{% endif %}
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-dark px-4">Send Message</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

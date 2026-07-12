@@ -1,0 +1,38 @@
+.stat-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    height: 100%;
+}
+
+.stat-card i {
+    font-size: 1.8rem;
+    color: #f5a623;
+    width: 50px;
+    height: 50px;
+    background: #fff6e8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-card h4 {
+    margin: 0;
+    font-weight: 700;
+}
+
+.stat-card p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 0.85rem;
+}
+
+.stat-card.alert-card i {
+    color: #dc3545;
+    background: #fdeaea;
+}
